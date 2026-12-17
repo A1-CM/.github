@@ -1,6 +1,6 @@
 # cPanel release cleanup and rollback
 
-The shared `A1-CM/.github` toolkit provides cPanel deployment and rollback without shell access. LogicStrand caller workflows reference immutable toolkit tag `v1.0.8`; publish that tag before publishing the callers. A live cPanel deployment is a separate operation.
+The shared `A1-CM/.github` toolkit provides cPanel deployment and rollback without shell access. LogicStrand remains pinned to `v1.0.9`. New projects can use `v1.0.10` to select an organization-managed cPanel account through caller inputs.
 
 ## Deployment behavior
 
@@ -14,11 +14,12 @@ The shared `A1-CM/.github` toolkit provides cPanel deployment and rollback witho
 
 Run the LogicStrand repository's **Roll back LogicStrand on cPanel** action and enter `steps_back` from `1` to `7`. `1` restores the most recently active earlier release. A completed rollback places the release it replaced first in history, so another `steps_back=1` can return to it. The action checks `/up` and restores the prior live files if that check fails.
 
-The reusable rollback workflow needs `CPANEL_HOST`, `CPANEL_USERNAME`, `CPANEL_HOME`, and `APP_URL` variables, plus the `CPANEL_API_TOKEN` secret, with the same access as deployment. `CPANEL_HEALTH_PATH` is optional. It uses the same concurrency group as deployment.
+In `v1.0.10`, deployment and rollback callers provide `cpanel_host`, `cpanel_username`, and `cpanel_home` inputs and map an account-specific organization secret to `CPANEL_API_TOKEN`. `v1.0.9` callers continue using the original `CPANEL_*` variable and secret names. `APP_URL` remains project-specific. `CPANEL_HEALTH_PATH` is optional. Deployment and rollback use the same concurrency group.
 
-## Rollout order
+## Updating the toolkit
 
-1. Run the toolkit unit tests and, where a staging cPanel account is available, a deployment and rollback. Confirm retained releases, ZIP cleanup, and preservation of addon-domain files.
-2. Publish toolkit tag `v1.0.8` and then publish the LogicStrand deploy and rollback callers pinned to it.
+Run the toolkit tests and, where a staging cPanel account is available, a deployment and rollback. Publish an immutable toolkit tag before changing a project caller to reference it. Projects pinned to earlier tags keep their existing credential routing.
 
 The deployment history is private and file permissions are restricted. A missing or corrupt history file stops manual rollback rather than guessing a release. The first updated deployment can import complete legacy releases before it writes history. The cPanel API token and generated application credentials are never printed in workflow output.
+
+For projects that select a different cPanel account through organization credentials, see [account profiles](ACCOUNT-PROFILES.md).

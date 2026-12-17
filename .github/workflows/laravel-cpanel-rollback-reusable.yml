@@ -3,6 +3,18 @@ name: Reusable Laravel cPanel rollback
 on:
   workflow_call:
     inputs:
+      cpanel_host:
+        description: cPanel server hostname, selected by the calling repository
+        required: true
+        type: string
+      cpanel_username:
+        description: Username for the selected cPanel account
+        required: true
+        type: string
+      cpanel_home:
+        description: Absolute home directory for the selected cPanel account
+        required: true
+        type: string
       project_slug:
         required: true
         type: string
@@ -56,9 +68,9 @@ jobs:
         run: python3 -m pip install requests
       - name: Restore retained release
         env:
-          CPANEL_HOST: ${{ vars.CPANEL_HOST }}
-          CPANEL_USERNAME: ${{ vars.CPANEL_USERNAME }}
-          CPANEL_HOME: ${{ vars.CPANEL_HOME }}
+          CPANEL_HOST: ${{ inputs.cpanel_host }}
+          CPANEL_USERNAME: ${{ inputs.cpanel_username }}
+          CPANEL_HOME: ${{ inputs.cpanel_home }}
           CPANEL_API_TOKEN: ${{ secrets.CPANEL_API_TOKEN }}
           PROJECT_SLUG: ${{ inputs.project_slug }}
           APP_URL: ${{ inputs.app_url }}
