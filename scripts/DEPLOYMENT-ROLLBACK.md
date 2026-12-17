@@ -1,6 +1,6 @@
 # cPanel release cleanup and rollback
 
-The shared `A1-CM/.github` toolkit provides cPanel deployment and rollback without shell access. LogicStrand remains pinned to `v1.0.9`. New projects can use `v1.0.10` to select an organization-managed cPanel account through caller inputs.
+The shared `A1-CM/.github` toolkit provides cPanel deployment and rollback without shell access. LogicStrand remains pinned to `v1.0.9`. New projects can use `v1.0.11` to read the organization-managed ACCOUNT_B credentials directly.
 
 ## Deployment behavior
 
@@ -14,7 +14,7 @@ The shared `A1-CM/.github` toolkit provides cPanel deployment and rollback witho
 
 Run the LogicStrand repository's **Roll back LogicStrand on cPanel** action and enter `steps_back` from `1` to `7`. `1` restores the most recently active earlier release. A completed rollback places the release it replaced first in history, so another `steps_back=1` can return to it. The action checks `/up` and restores the prior live files if that check fails.
 
-In `v1.0.10`, deployment and rollback callers provide `cpanel_host`, `cpanel_username`, and `cpanel_home` inputs and map an account-specific organization secret to `CPANEL_API_TOKEN`. `v1.0.9` callers continue using the original `CPANEL_*` variable and secret names. `APP_URL` remains project-specific. `CPANEL_HEALTH_PATH` is optional. Deployment and rollback use the same concurrency group.
+In `v1.0.11`, deployment and rollback read `CPANEL_ACCOUNT_B_HOST`, `CPANEL_ACCOUNT_B_USERNAME`, and `CPANEL_ACCOUNT_B_HOME` organization variables and inherit the `CPANEL_ACCOUNT_B_API_TOKEN` organization secret. `v1.0.9` callers continue using the original `CPANEL_*` variable and secret names. `APP_URL` remains project-specific. `CPANEL_HEALTH_PATH` is optional. Deployment and rollback use the same concurrency group.
 
 ## Updating the toolkit
 
